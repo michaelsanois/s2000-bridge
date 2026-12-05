@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S2000 Bridge: send programs to your Akai S2000 over SCSI</title>
-<meta name="description" content="S2000 Bridge sends sliced programs from your Mac or Linux PC straight into an Akai S2000 sampler over SCSI, using a Raspberry Pi and PiSCSI. Free download.">
+<meta name="description" content="S2000 Bridge sends sliced programs from your Mac, Windows or Linux PC straight into an Akai S2000 sampler over SCSI, using a Raspberry Pi and PiSCSI. Free download.">
 <meta property="og:title" content="S2000 Bridge">
-<meta property="og:description" content="Send sliced programs from your Mac or Linux PC straight into your Akai S2000. No disk images, no floppies. Free.">
+<meta property="og:description" content="Send sliced programs from your Mac, Windows or Linux PC straight into your Akai S2000. No disk images, no floppies. Free.">
 <meta property="og:image" content="https://michaelsanois.github.io/s2000-bridge/img/sample-standard.jpg">
 <meta name="theme-color" content="#121310">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,8 +172,8 @@
   .features span { color: var(--muted); font-size: 15px; }
 
   /* downloads */
-  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 760px) { .dl-grid { grid-template-columns: 1fr; } }
+  .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .dl-grid { grid-template-columns: 1fr; } }
   .dl {
     background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius);
     padding: 26px; display: flex; flex-direction: column; gap: 10px;
@@ -232,12 +232,12 @@
     <div>
       <div class="lcd">PROG SEND ▸ S2000 · v2.0.0 <span class="cursor"></span></div>
       <h1>Your computer, <span class="hl">wired into</span> the S2000.</h1>
-      <p class="tagline">Send sliced programs from your Mac or Linux PC straight into your Akai S2000. No disk images, no floppies.</p>
+      <p class="tagline">Send sliced programs from your Mac, Windows or Linux PC straight into your Akai S2000. No disk images, no floppies.</p>
       <div class="buttons">
         <a class="btn btn-primary" href="#download">⬇ Download free</a>
         <a class="btn btn-ghost" href="#tour">See the app</a>
       </div>
-      <p class="small">Mac: AUv2 plugin + standalone app · Linux (beta): VST3 + LV2 + standalone</p>
+      <p class="small">Mac: AUv2 plugin + standalone app · Windows (beta): VST3 + standalone · Linux (beta): VST3 + LV2 + standalone</p>
     </div>
     <div>
       <div class="shot"><img id="hero-img" src="img/sample-standard.jpg" width="1400" height="933" alt="S2000 Bridge Sample page with sample list, waveform view and the S2000 RECORD panel"></div>
@@ -254,8 +254,8 @@
     <p class="kicker">How it works</p>
     <h2>Slice it. Hit SEND. Play it.</h2>
     <p class="lead">S2000 Bridge pushes the program over SCSI directly into the sampler's memory, ready to play.</p>
-    <div class="chain" aria-label="Mac or Linux PC to Raspberry Pi to Akai S2000">
-      <div class="node"><div class="num">01</div><h3>Mac / Linux PC</h3><p>Slice your audio and build the program in the app or in your DAW.</p></div>
+    <div class="chain" aria-label="Mac, Windows or Linux PC to Raspberry Pi to Akai S2000">
+      <div class="node"><div class="num">01</div><h3>Mac / Windows / Linux</h3><p>Slice your audio and build the program in the app or in your DAW.</p></div>
       <div class="wire"><b>→</b>network</div>
       <div class="node"><div class="num">02</div><h3>Raspberry Pi + PiSCSI</h3><p>Talks SCSI to the sampler on your computer's behalf.</p></div>
       <div class="wire"><b>→</b>SCSI</div>
@@ -300,7 +300,7 @@
       <li data-tag="SLICE"><strong>Slice on your computer</strong><span>Chop breaks and loops on a big screen, then send them across.</span></li>
       <li data-tag="EDIT"><strong>Edit S2000 programs on screen</strong><span>Pull programs from the sampler and tweak them on screen instead of the tiny LCD.</span></li>
       <li data-tag="LIBRARY"><strong>Manage your libraries</strong><span>Keep your sample and program libraries organised on your computer.</span></li>
-      <li data-tag="DAW"><strong>Plugin or standalone app</strong><span>Run it inside your DAW (AUv2 on Mac, VST3 or LV2 on Linux), or on its own as a standalone app.</span></li>
+      <li data-tag="DAW"><strong>Plugin or standalone app</strong><span>Run it inside your DAW (AUv2 on Mac, VST3 on Windows, VST3 or LV2 on Linux), or on its own as a standalone app.</span></li>
       <li data-tag="SYSEX"><strong>Automatable parameters via SysEx</strong><span>Control S2000 parameters over SysEx and automate them from your DAW.</span></li>
       <li data-tag="DIAG"><strong>Built-in diagnostics</strong><span>Check MIDI and SysEx status and copy a diagnostics report in one click.</span></li>
       <li data-tag="SKINS"><strong>Two skins</strong><span>Switch between the Standard and Classic AKAI looks in Settings.</span></li>
@@ -323,6 +323,15 @@
         <a class="btn btn-primary" href="https://github.com/michaelsanois/s2000-bridge/releases/latest">⬇ Download for Mac</a>
       </div>
       <div class="dl">
+        <h3>Windows <span class="badge beta">BETA</span></h3>
+        <ul>
+          <li>VST3 plugin + standalone app</li>
+          <li>64-bit Windows 10 (version 1809) or later. Test build, not yet tried on a real PC; can't open REX (.rx2) files.</li>
+          <li>SEND and RECEIVE also need Git for Windows.</li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/michaelsanois/s2000-bridge/releases/latest">⬇ Download for Windows</a>
+      </div>
+      <div class="dl">
         <h3>Linux <span class="badge beta">BETA</span></h3>
         <ul>
           <li>VST3 + LV2 plugins + standalone app</li>
@@ -340,7 +349,7 @@
     <h2>The hardware chain.</h2>
     <p class="lead">A few parts sit between your computer and the sampler.</p>
     <ul class="reqs">
-      <li><span>A Mac running macOS 11 or later, <em>or</em> a 64-bit Intel/AMD Linux PC</span></li>
+      <li><span>A Mac running macOS 11 or later, a 64-bit Windows 10 (1809+) PC, <em>or</em> a 64-bit Intel/AMD Linux PC</span></li>
       <li><span>Raspberry Pi 3 with a PiSCSI board <em>(tested with RaSCSI v2.3B)</em></span></li>
       <li><span>An Akai S2000 sampler with a SCSI connection</span></li>
       <li><span>A MIDI interface between your computer and the S2000</span></li>
